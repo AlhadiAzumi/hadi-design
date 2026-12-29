@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 760" fill="none">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="600" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9CDC35"/>
+      <stop offset="1" stop-color="#64BD8A"/>
+    </linearGradient>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#111820" fill-opacity=".72"/>
+    </pattern>
+    <clipPath id="portrait">
+      <path d="M75 760V327C75 141 168 40 310 40s215 101 215 287v433H75Z"/>
+    </clipPath>
+  </defs>
+  <path fill="url(#background)" d="M0 0h600v760H0z"/>
+  <circle cx="501" cy="106" r="52" fill="#F7F1E5"/>
+  <g clip-path="url(#portrait)">
+    <path fill="#F1EBDC" d="M75 40h450v720H75z"/>
+    <path fill="#111820" d="M128 760c10-185 71-282 182-282s176 98 184 282H128Z"/>
+    <path fill="#111820" d="M212 279c0-102 44-158 111-158 72 0 105 53 105 155 0 100-44 168-109 168s-107-68-107-165Z"/>
+    <path fill="#111820" d="M204 259c-8-86 43-177 133-177 70 0 108 54 117 124-48-36-98-55-154-39-29 9-59 35-96 92Z"/>
+    <path fill="url(#dots)" d="M75 40h450v720H75z"/>
+    <path stroke="#9CDC35" stroke-width="12" d="M104 40v720m392-720v720"/>
+  </g>
+  <path stroke="#F7F1E5" stroke-opacity=".8" stroke-width="2" d="M28 28h544v704H28z"/>
+</svg>

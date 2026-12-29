@@ -1,4 +1,4 @@
-﻿export const ui = {
+export const ui = {
   en: {
     nav: { work: "Work", lab: "Lab", services: "Services", about: "About" },
     hero: {
@@ -195,7 +195,7 @@
     about: {
       label: "Tentang",
       title: "Desain grafis dengan pesan yang jelas.",
-      p1: "Saya Alhadi Azumi, mahasiswa D4 Teknik Informatika di Politeknik Negeri Lhokseumawe. Fokus utama saya desain grafis: poster, identitas visual, dan materi publikasi. Pengalaman UI/UX dan front-end juga membantu saya mengerjakan berbagai kebutuhan digital.",
+      p1: "Aku Alhadi Azumi, mahasiswa D4 Teknik Informatika di Politeknik Negeri Lhokseumawe. Fokus utamaku ada di desain grafis: poster, identitas visual, dan materi publikasi. Pengalaman UI/UX dan front-end juga membantuku mengerjakan berbagai kebutuhan digital.",
       p2: "Aku suka komposisi yang kuat, warna yang dipikirkan matang, dan tipografi yang memberi ruang untuk setiap pesan.",
       facts: [
         { k: "Domisili", v: "Lhokseumawe, ID" },
@@ -205,7 +205,7 @@
     },
     footer: {
       cta: "Ada proyek yang ingin dikerjakan?",
-      ctaSub: "Kirim brief singkat. Saya akan balas lewat email.",
+      ctaSub: "Kirim brief singkat. Aku akan balas lewat email.",
       copy: "Salin email",
       copied: "Email tersalin",
       rights: "Alhadi Azumi.",
@@ -224,7 +224,7 @@
     },
     brief: {
       title: "Brief proyek",
-      sub: "Sedikit detail untuk memulai. Saya akan balas secara personal.",
+      sub: "Sedikit detail untuk memulai. Aku akan balas secara personal.",
       projectType: "Tipe proyek",
       timeline: "Timeline",
       budget: "Rentang budget",

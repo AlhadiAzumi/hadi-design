@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Copy, Check, GripVertical, ExternalLink, X, ChevronLeft, ChevronRight, Play, Pause, Volume2, VolumeX } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useSite } from "@/components/site-provider";
-import type { Project } from "@/data/projects";
+import { projects, type Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 import { GithubIcon } from "@/components/icons";
 
@@ -203,6 +203,57 @@ function MarkInspector({ project }: { project: Project }) {
   );
 }
 
+function ArtboardPlate({
+  project,
+  current,
+  aspectClass,
+  locale,
+  videoRef,
+  muted,
+  big = false,
+}: {
+  project: Project;
+  current: { label: string; note: { en: string; id: string }; tone: string };
+  aspectClass: string;
+  locale: "en" | "id";
+  videoRef: React.RefObject<HTMLVideoElement | null>;
+  muted: boolean;
+  big?: boolean;
+}) {
+  return (
+    <div
+      className={cn(
+        "relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-soft)]",
+        aspectClass
+      )}
+      style={{ background: `linear-gradient(180deg, ${current.tone}20 0%, var(--bg-soft) 100%)` }}
+    >
+      {project.video ? (
+        <div className="absolute inset-0 bg-black">
+          <video ref={videoRef} src={project.video} className="h-full w-full object-cover" loop muted={muted} playsInline autoPlay />
+        </div>
+      ) : (
+        <>
+          <div className="flex items-start justify-between gap-4 p-5 sm:p-7">
+            <span className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--muted-2)]">{project.name}</span>
+            <span className="font-mono-label text-[10px] text-[var(--muted-2)]">{project.aspect}</span>
+          </div>
+          <div className="px-5 sm:px-7">
+            <div className="h-px w-16" style={{ backgroundColor: project.accent }} />
+            <p className={cn("mt-5 max-w-[340px] font-display font-semibold leading-[1.02] tracking-[-0.03em] text-[var(--fg)]", big ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl")}>{current.label}</p>
+            <p className="mt-4 max-w-[320px] text-sm leading-7 text-[var(--muted)]">{current.note[locale]}</p>
+          </div>
+          <div className="flex items-end justify-between gap-4 p-5 sm:p-7">
+            <div className="space-y-2"><div className="h-1.5 w-28 rounded-full bg-[var(--border-strong)]" /><div className="h-1.5 w-20 rounded-full bg-[var(--border)]" /></div>
+            <span className="font-mono-label text-[10px] uppercase tracking-[0.12em]" style={{ color: project.accent }}>{project.category}</span>
+          </div>
+          <div className="pointer-events-none absolute -right-10 -bottom-10 h-40 w-40 rounded-full border border-[var(--border)]" style={{ backgroundColor: `${project.accent}10` }} />
+        </>
+      )}
+    </div>
+  );
+}
+
 function ArtboardViewer({ project }: { project: Project }) {
   const { t, locale } = useSite();
   const slides = project.slides?.length ? project.slides : [{ label: project.name, note: { en: project.category, id: project.category }, tone: project.accent }];
@@ -234,35 +285,8 @@ function ArtboardViewer({ project }: { project: Project }) {
     if (playing) v.play().catch(() => {}); else v.pause();
   }, [playing]);
 
-  const Plate = ({ big = false }: { big?: boolean }) => (
-    <div className={cn("relative flex w-full flex-col justify-between overflow-hidden border border-[var(--border)] bg-[var(--bg-soft)] rounded-[4px]", aspectClass)} style={{ background: `linear-gradient(180deg, ${current.tone}20 0%, var(--bg-soft) 100%)` }}>
-      {project.video ? (
-        <div className="absolute inset-0 bg-black">
-          <video ref={videoRef} src={project.video} className="h-full w-full object-cover" loop muted={muted} playsInline autoPlay />
-        </div>
-      ) : (
-        <>
-          <div className="flex items-start justify-between gap-4 p-5 sm:p-7">
-            <span className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--muted-2)]">{project.name}</span>
-            <span className="font-mono-label text-[10px] text-[var(--muted-2)]">{project.aspect}</span>
-          </div>
-          <div className="px-5 sm:px-7">
-            <div className="h-px w-16" style={{ backgroundColor: project.accent }} />
-            <p className={cn("mt-5 max-w-[340px] font-display font-semibold leading-[1.02] tracking-[-0.03em] text-[var(--fg)]", big ? "text-4xl sm:text-5xl" : "text-3xl sm:text-4xl")}>{current.label}</p>
-            <p className="mt-4 max-w-[320px] text-sm leading-7 text-[var(--muted)]">{current.note[locale]}</p>
-          </div>
-          <div className="flex items-end justify-between gap-4 p-5 sm:p-7">
-            <div className="space-y-2"><div className="h-1.5 w-28 rounded-full bg-[var(--border-strong)]" /><div className="h-1.5 w-20 rounded-full bg-[var(--border)]" /></div>
-            <span className="font-mono-label text-[10px] uppercase tracking-[0.12em]" style={{ color: project.accent }}>{project.category}</span>
-          </div>
-          <div className="pointer-events-none absolute -right-10 -bottom-10 h-40 w-40 rounded-full border border-[var(--border)]" style={{ backgroundColor: `${project.accent}10` }} />
-        </>
-      )}
-    </div>
-  );
-
   return (
-    <div className="surface rounded-[6px] p-5 sm:p-6">
+    <div className="surface rounded-3xl p-5 sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--accent)]">{t.caseStudy.artboard}</p>
@@ -287,8 +311,8 @@ function ArtboardViewer({ project }: { project: Project }) {
       </div>
 
       <div className="mt-5 mx-auto max-w-[760px]">
-        <button onClick={() => setLightbox(true)} className="block w-full text-left" aria-label="Open lightbox">
-          <Plate />
+        <button onClick={() => setLightbox(true)} className="block w-full text-left cursor-pointer" aria-label="Open lightbox">
+          <ArtboardPlate project={project} current={current} aspectClass={aspectClass} locale={locale} videoRef={videoRef} muted={muted} />
         </button>
       </div>
 
@@ -323,7 +347,9 @@ function ArtboardViewer({ project }: { project: Project }) {
                 <button onClick={() => setLightbox(false)} className="icon-btn !border-white/20 !text-white hover:!bg-white/10" aria-label="Close"><X size={16} /></button>
               </div>
             </div>
-            <div className="mx-auto max-w-[860px]"><Plate big /></div>
+            <div className="mx-auto max-w-[860px]">
+              <ArtboardPlate project={project} current={current} aspectClass={aspectClass} locale={locale} videoRef={videoRef} muted={muted} big />
+            </div>
           </div>
         </div>
       )}
@@ -435,6 +461,43 @@ export function CaseStudyView({ project }: { project: Project }) {
             <motion.div {...reveal(0.1)}><ArtboardViewer project={project} /></motion.div>
           </div>
         )}
+
+        {/* Prev / Next Project navigation */}
+        {(() => {
+          const idx = projects.findIndex((p) => p.slug === project.slug);
+          const prevProject = projects[(idx - 1 + projects.length) % projects.length];
+          const nextProject = projects[(idx + 1) % projects.length];
+          return (
+            <div className="mt-14 grid gap-4 border-t border-[var(--border)] pt-8 sm:grid-cols-2">
+              <Link
+                href={`/work/${prevProject.slug}`}
+                className="group flex flex-col rounded-3xl border border-[var(--border)] bg-[var(--bg-elev)] p-5 transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]"
+              >
+                <span className="inline-flex items-center gap-1.5 font-mono-label text-[10px] uppercase tracking-[0.12em] text-[var(--muted-2)]">
+                  <ArrowLeft size={12} className="transition-transform group-hover:-translate-x-0.5" />
+                  {locale === "id" ? "Proyek sebelumnya" : "Previous project"}
+                </span>
+                <span className="mt-2 font-display text-xl font-semibold text-[var(--fg)] group-hover:text-[var(--accent)]">
+                  {prevProject.name}
+                </span>
+                <span className="mt-1 text-xs text-[var(--muted)]">{prevProject.category}</span>
+              </Link>
+              <Link
+                href={`/work/${nextProject.slug}`}
+                className="group flex flex-col items-end rounded-3xl border border-[var(--border)] bg-[var(--bg-elev)] p-5 text-right transition-all hover:-translate-y-0.5 hover:border-[var(--accent)]"
+              >
+                <span className="inline-flex items-center gap-1.5 font-mono-label text-[10px] uppercase tracking-[0.12em] text-[var(--muted-2)]">
+                  {locale === "id" ? "Proyek berikutnya" : "Next project"}
+                  <ChevronRight size={12} className="transition-transform group-hover:translate-x-0.5" />
+                </span>
+                <span className="mt-2 font-display text-xl font-semibold text-[var(--fg)] group-hover:text-[var(--accent)]">
+                  {nextProject.name}
+                </span>
+                <span className="mt-1 text-xs text-[var(--muted)]">{nextProject.category}</span>
+              </Link>
+            </div>
+          );
+        })()}
       </div>
     </main>
   );

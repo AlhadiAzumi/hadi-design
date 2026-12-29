@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -213,7 +213,7 @@ export function CommandPalette() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: -8 }}
             transition={{ type: "spring", stiffness: 360, damping: 30 }}
-            className="relative z-10 w-full max-w-[640px] overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--bg-elev)] shadow-2xl"
+            className="relative z-10 w-full max-w-[600px] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-elev)] shadow-2xl"
           >
             <div className="flex items-center gap-3 border-b border-[var(--border)] px-5 py-4">
               <Search size={17} className="shrink-0 text-[var(--accent)]" />

@@ -109,14 +109,11 @@ export function BriefModal() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 14 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
-            className="relative z-10 max-h-[90vh] w-full max-w-[700px] overflow-y-auto rounded-3xl border border-[var(--border)] bg-[var(--bg-elev)] shadow-2xl"
+            className="relative z-10 max-h-[90vh] w-full max-w-[640px] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--bg-elev)] shadow-2xl"
           >
             <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] px-6 py-5">
               <div>
-                <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[var(--accent)]">
-                  Project brief
-                </p>
-                <h2 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-[var(--fg)]">
+                <h2 className="font-display text-xl font-semibold tracking-tight text-[var(--fg)]">
                   {t.brief.title}
                 </h2>
                 <p className="mt-1 text-sm text-[var(--muted)]">{t.brief.sub}</p>

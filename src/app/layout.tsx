@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Geist, Instrument_Serif, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteProvider } from "@/components/site-provider";
@@ -49,6 +49,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" className={`${body.variable} ${serif.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');var l=localStorage.getItem('locale');if(t==='dark')document.documentElement.classList.add('dark');if(l==='en'||l==='id')document.documentElement.lang=l;}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="min-h-full text-[var(--fg)] antialiased">
         <SiteProvider>
           <Navbar />

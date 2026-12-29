@@ -14,8 +14,8 @@ export const ui = {
     },
     work: {
       label: "Selected Work",
-      title: "Graphic design for print and screen.",
-      sub: "Posters, event graphics, social content, and visual identities, alongside selected digital work.",
+      title: "Selected work.",
+      sub: "Posters, event graphics, visual identities, and a few web projects.",
       preview: "Interactive preview",
       caseStudy: "View details",
       live: "Live site",
@@ -35,8 +35,8 @@ export const ui = {
     },
     lab: {
       label: "Notes",
-      title: "Small details, tested.",
-      sub: "A few interaction studies used to check feedback, density, and clarity.",
+      title: "Small experiments.",
+      sub: "A few interaction tests and visual archive slots.",
       tabInteractions: "Interactions",
       tabArchive: "Visual Archive",
       toastTitle: "Notification feedback",
@@ -58,9 +58,9 @@ export const ui = {
     },
     about: {
       label: "About",
-      title: "Graphic design with a clear message.",
-      p1: "I'm Alhadi Azumi, a D4 Informatics Engineering student at Politeknik Negeri Lhokseumawe. My main focus is graphic design: posters, visual identities, and publication materials. My UI/UX and front-end experience also helps me work across digital formats.",
-      p2: "I care about strong composition, thoughtful color, and typography that gives every message room to breathe.",
+      title: "Alhadi Azumi.",
+      p1: "D4 Informatics Engineering student at Politeknik Negeri Lhokseumawe. Focused mainly on graphic design — posters, visual identities, and publication materials — with UI/UX and front-end experience for digital work.",
+      p2: "Simple approach: clean layout, thoughtful color, and a message people read right away.",
       facts: [
         { k: "Based in", v: "Lhokseumawe, ID" },
         { k: "Focus", v: "Graphic design, visual identity, UI/UX & web" },
@@ -149,9 +149,9 @@ export const ui = {
       scroll: "Scroll",
     },
     work: {
-      label: "Karya Pilihan",
-      title: "Desain grafis untuk layar dan cetak.",
-      sub: "Poster, publikasi event, konten sosial media, dan identitas visual, dengan beberapa proyek digital pilihan.",
+      label: "Selected Work",
+      title: "Karya desain.",
+      sub: "Poster, publikasi event, identitas visual, dan beberapa proyek web.",
       preview: "Pratinjau interaktif",
       caseStudy: "Lihat detail",
       live: "Situs live",
@@ -170,9 +170,9 @@ export const ui = {
       scope: "Lingkup",
     },
     lab: {
-      label: "Catatan",
-      title: "Detail kecil, diuji.",
-      sub: "Beberapa studi interaksi untuk mengecek feedback, kepadatan, dan kejelasan.",
+      label: "Notes",
+      title: "Eksperimen kecil.",
+      sub: "Uji coba pola interaksi dan slot arsip visual.",
       tabInteractions: "Interaksi",
       tabArchive: "Arsip Visual",
       toastTitle: "Feedback notifikasi",
@@ -194,9 +194,9 @@ export const ui = {
     },
     about: {
       label: "Tentang",
-      title: "Desain grafis dengan pesan yang jelas.",
-      p1: "Aku Alhadi Azumi, mahasiswa D4 Teknik Informatika di Politeknik Negeri Lhokseumawe. Fokus utamaku ada di desain grafis: poster, identitas visual, dan materi publikasi. Pengalaman UI/UX dan front-end juga membantuku mengerjakan berbagai kebutuhan digital.",
-      p2: "Aku suka komposisi yang kuat, warna yang dipikirkan matang, dan tipografi yang memberi ruang untuk setiap pesan.",
+      title: "Alhadi Azumi.",
+      p1: "Mahasiswa D4 Teknik Informatika di Politeknik Negeri Lhokseumawe. Sehari-hari fokus di desain grafis — mulai dari poster, identitas visual, sampai materi publikasi. Pengalaman UI/UX dan front-end juga bikin aku terbiasa ngerjain proyek digital.",
+      p2: "Prinsipku sederhana: komposisi rapi, warna yang pas, dan pesan yang langsung kebaca.",
       facts: [
         { k: "Domisili", v: "Lhokseumawe, ID" },
         { k: "Fokus", v: "Desain grafis, identitas visual, UI/UX & web" },
